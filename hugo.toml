@@ -4,7 +4,8 @@ languageCode = "de-DE"
 title = "Sachsen-Anstalt"
 #disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 disableKinds = ["taxonomy", "term", "sitemap", "404"]
-
+[security]
+  allowContent = ['!^text/org$', '.*']
 [params]
   stand = "30.12.2026"
   # Vor Veröffentlichung ausfüllen (§ 18 MStV):
