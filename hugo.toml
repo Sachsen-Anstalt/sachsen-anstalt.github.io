@@ -1,6 +1,6 @@
 baseURL = "/"
 relativeURLs = true
-languageCode = "de-DE"
+locale = "de-DE"
 title = "Sachsen-Anstalt"
 #disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 disableKinds = ["taxonomy", "term", "sitemap", "404"]

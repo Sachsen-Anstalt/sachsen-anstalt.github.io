@@ -127,7 +127,7 @@ $("bl").addEventListener("change",e=>{
     <h2>Aktenlage (keine Satire)</h2>
     <p class="klein">Stand {{ site.Params.stand }}. Der AfD-Landesverband wird vom Verfassungsschutz als gesichert rechtsextremistisch eingestuft (<a href="https://de.wikipedia.org/wiki/Landesregierung_von_Sachsen-Anhalt">Quelle</a>).</p>
     <dl>
-    {{ range site.Data.fakten }}
+    {{ range hugo.Data.fakten }}
       <dt>{{ .datum }}</dt><dd>{{ .text }} <a href="{{ .url }}" rel="noopener">{{ .quelle }}</a></dd>
     {{ end }}
     </dl>
