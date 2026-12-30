@@ -1,0 +1,12 @@
+baseURL = "/"
+relativeURLs = true
+languageCode = "de-DE"
+title = "Sachsen-Anstalt"
+#disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
+disableKinds = ["taxonomy", "term", "sitemap", "404"]
+
+[params]
+  stand = "30.12.2026"
+  # Vor Veröffentlichung ausfüllen (§ 18 MStV):
+  verantwortlich = "Herr Bunde Adler, Herrenstraße 45 a, 76133 Karlsruhe"
+#  verantwortlich = "[Name, Anschrift, E-Mail eintragen]"

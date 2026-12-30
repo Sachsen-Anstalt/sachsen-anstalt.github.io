@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} – Satirekampagne</title>
+<meta name="description" content="Satirische Imagekampagne. Privates Angebot, nicht vom Land Sachsen-Anhalt.">
+<meta property="og:title" content="Früh aufstehen. Wach bleiben. (Satire)">
+<link rel="stylesheet" href="{{ "css/kampagne.css" | relURL }}">
+</head>
+<body>
+<div class="hinweis"><strong>HINWEIS</strong> Unabhängiges Portal. Keine Behörde und kein Angebot des Landes Sachsen-Anhalt.</div>
+<main>
+  <section class="motiv">
+    <svg class="landschaft" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4e8"/><stop offset="1" stop-color="#fdebc3"/></linearGradient></defs>
+      <rect width="1200" height="620" fill="url(#himmel)"/>
+      <circle cx="600" cy="360" r="75" fill="#ffd35c"/>
+      <path d="M0 370Q200 290 430 360T850 345T1200 330V620H0Z" fill="#8bb665"/>
+      <g stroke="#f7f7f2" stroke-width="5" stroke-linecap="round">
+        <path d="M790 345V225M790 225v-55M790 225l48 28M790 225l-48 28"/>
+        <path d="M890 340V250M890 250v-40M890 250l35 20M890 250l-35 20"/>
+      </g>
+      <path d="M0 430Q300 350 620 430T1200 405V620H0Z" fill="#5f9645"/>
+      <path d="M0 500Q350 440 700 505T1200 485V620H0Z" fill="#3f7a36"/>
+      <path d="M560 405Q640 480 470 620H790Q690 480 575 405Z" fill="#555b60"/>
+      <path d="M568 410Q660 485 630 620" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 20"/>
+    </svg>
+    <h1>Sachsen-Anhalt</h1>
+
+    <div class="bild schild">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Autobahnschild: Willkommen im Land der Frühaufsteher. Zusatzschild: Bitte wachsam bleiben.">
+        <path d="M80 200V330M280 200V330" stroke="#8d949a" stroke-width="12"/>
+        <rect x="5" y="5" width="350" height="215" rx="14" fill="#73431f" stroke="#fff" stroke-width="7"/>
+        <g fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700">
+          <text x="180" y="55" font-size="23">Willkommen im</text>
+          <text x="180" y="110" font-size="34">Land der</text>
+          <text x="180" y="153" font-size="34">Frühaufsteher</text>
+        </g>
+        <path d="M156 208a24 24 0 0 1 48 0M180 168v9M142 188l9 6M218 188l-9 6" fill="none" stroke="#fff" stroke-width="5"/>
+        <rect x="45" y="232" width="270" height="48" rx="6" fill="#fff" stroke="#222" stroke-width="3"/>
+        <text x="180" y="263" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700">und Schlaflosen</text>
+      </svg>
+    </div>
+
+    <figure class="bild bach">
+      {{ if fileExists "static/img/bach.jpg" }}
+      <img src="{{ "img/bach.jpg" | relURL }}" alt="Porträt Johann Sebastian Bach">
+      {{ else }}
+      <svg viewBox="0 0 260 320" role="img" aria-label="Gezeichnetes Porträt von Johann Sebastian Bach">
+        <rect width="260" height="320" fill="#3a2a22"/>
+        <path d="M25 320Q35 225 95 215H165Q228 225 240 320Z" fill="#23262e"/>
+        <path d="M130 45C70 45 62 105 68 140C38 160 48 195 70 195C60 225 100 240 108 205H155C165 240 205 225 193 195C218 190 220 158 192 140C200 90 185 45 130 45Z" fill="#d9d6cf"/>
+        <path d="M105 195h50v35h-50Z" fill="#dfae8c"/>
+        <ellipse cx="130" cy="138" rx="49" ry="66" fill="#eac0a0"/>
+        <path d="M80 118Q80 60 130 60T181 118Q160 80 130 86Q98 80 80 118Z" fill="#e8e5de"/>
+        <g fill="none" stroke="#4a352b" stroke-width="4" stroke-linecap="round">
+          <path d="M98 119q13-8 24-1M139 118q13-7 25 1M130 130l-6 33q7 6 15 0M112 180q18 6 36 0"/>
+        </g>
+        <circle cx="111" cy="132" r="4" fill="#2b2320"/><circle cx="151" cy="132" r="4" fill="#2b2320"/>
+        <path d="M103 218h54l-12 62-15-22-15 22Z" fill="#fff"/>
+        <g fill="#c9a24a"><circle cx="87" cy="262" r="6"/><circle cx="85" cy="290" r="6"/><circle cx="173" cy="262" r="6"/><circle cx="175" cy="290" r="6"/></g>
+        <path d="M150 285l75-22 8 26-75 22Z" fill="#f4ecd4"/>
+      </svg>
+      {{ end }}
+      <figcaption><b>Johann Sebastian Bach</b><br>Hofkapellmeister in Köthen, 1717–1723</figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <a href="{{ "jetzt-handeln/index.html" | relURL }}"> ← Jetzt Handeln </a>
+    <p>Sie sind wach und haben Anmerkungen?</p>
+    <a href="{{ "buergerportal/index.html" | relURL }}">Zum Bürgerportal →</a>
+
+  </section>
+</main>
+<footer><b>Impressum</b> · Verantwortlich: {{ site.Params.verantwortlich }} · Projekt ohne Verbindung zu Land, Landtag, Regierung oder Parteien. Keine Cookies, kein Tracking. </footer>
+<div id="JFWebsiteWidget-01a2c6c27f08700087c65b572f0f4170e588"></div>
+<script src="https://www.jotform.com/website-widgets/embed/01a2c6c27f08700087c65b572f0f4170e588" defer></script>
+<div align=center>Roh-Klick-Zahl: <img src='https://www.counter12.com/img-aaw0dzazW1w0y7xW-14.gif' border='0' alt='web counter free'><br></div>
+
+</body>
+</html>

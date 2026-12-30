@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.Title }} – Satireportal</title>
+<meta name="description" content="Kritik zur Landesregierung Sachsen Anhalt. Privates Angebot, keine Behörde.">
+<meta property="og:title" content="Sachsen-Anstalt – inoffizielles Inkompetenzzentrum - keine Behörde">
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+</head>
+<body>
+<div class="hinweis"><strong>HINWEIS</strong> Unabhängiges Portal. Keine Behörde und kein Angebot des Landes Sachsen-Anhalt.</div>
+
+<header class="wrap kopf">
+	<a href="/jetzt-handeln"><div class="siegel" aria-hidden="true">§?</div></a>
+  
+  <div>
+    <p class="marke"><a href="{{ "index.html" | relURL }}">Sachsen-Anstalt</a></p>
+    <p class="unter">Dezentrale Annahmestelle für Widerspruch · </p>
+  </div>
+  <nav><a href="#formulare">Formulare</a><a href="#beschwerde">Beschwerde</a><a href="#fakten">Aktenlage</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>{{ .Title }}</h1>
+    <p>Sie haben Bedenken zur neuen Landesregierung? Bitte ziehen Sie eine Nummer. Kritik wird in der Reihenfolge ihres Eintreffens aktuell NICHT angenommen. (Stand Dez. 2026)</p>
+    <p class="wartenummer">Aktuell aufgerufen: <b>001</b> · Ihre Nummer: <b id="nummer">–</b></p>
+  </section>
+
+  <section id="formulare">
+    <h2>Häufig benötigte Formulare</h2>
+    <p class="klein">Alle Formulare, Texte und Bearbeitungsstände in diesem Abschnitt sind frei erfunden.</p>
+    <div class="liste">
+    {{ range site.Data.complains }}
+      <article>
+        <span class="nr">{{ .nr }}</span>
+        <div><h3>{{ .titel }}</h3><p>{{ .text }}</p></div>
+        <span class="stempel">{{ .status }}</span>
+      </article>
+    {{ end }}
+    </div>
+  </section>
+
+  <section id="beschwerde">
+    <h2>Beschwerde einreichen</h2>
+    <form id="form">
+      <label for="thema">Betreff</label>
+      <select id="thema"><option>Rundfunk</option><option>Schule</option><option>Haushalt</option><option>Migration</option><option>Kultur</option><option>Sonstiges</option></select>
+      <label for="text">Ihr Anliegen</label>
+      <textarea id="text" rows="4" required></textarea>
+      <button>Stempeln lassen</button>
+      <p class="klein">Spielformular: Nichts wird gesendet oder gespeichert.</p>
+    </form>
+    <p id="antwort" role="status" hidden></p>
+    <p>Ernst gemeint? Der <a href="https://www.landtag.sachsen-anhalt.de/" rel="noopener">Landtag Sachsen-Anhalt</a> informiert über Petitionen und Abgeordnete.</p>
+  </section>
+
+  <section id="fakten">
+    <h2>Aktenlage (keine Satire)</h2>
+    <p class="klein">Stand {{ site.Params.stand }}. Der AfD-Landesverband wird vom Verfassungsschutz als gesichert rechtsextremistisch eingestuft (<a href="https://de.wikipedia.org/wiki/Landesregierung_von_Sachsen-Anhalt">Quelle</a>).</p>
+    <dl>
+    {{ range site.Data.fakten }}
+      <dt>{{ .datum }}</dt><dd>{{ .text }} <a href="{{ .url }}" rel="noopener">{{ .quelle }}</a></dd>
+    {{ end }}
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><b>Impressum</b> · Verantwortlich: {{ site.Params.verantwortlich }}</p>
+  <p>Projekt ohne Verbindung zu Land, Landtag, Regierung oder Parteien. Keine Cookies, kein Tracking.</p>
+</footer>
+<div id="JFWebsiteWidget-01a2c6c27f08700087c65b572f0f4170e588"></div>
+<script src="https://www.jotform.com/website-widgets/embed/01a2c6c27f08700087c65b572f0f4170e588" defer></script>
+<div align=center><p>Roh-Klick-Zahl: </p><img src='https://www.counter12.com/img-aaw0dzazW1w0y7xW-14.gif' border='0' alt='web counter free'><br></div>
+<script src="{{ "js/main.js" | relURL }}"></script>
+</body>
+</html>

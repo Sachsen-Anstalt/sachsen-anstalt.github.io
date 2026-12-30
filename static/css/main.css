@@ -1,0 +1,26 @@
+:root{--tinte:#1d2329;--papier:#f4f3ee;--blatt:#fff;--linie:#cfccc0;--akte:#2f5d50;--stempel:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 20px}
+.hinweis{background:#ffe45c;border-bottom:1px solid #b59b00;padding:7px 20px;text-align:center;font-size:14px;position:sticky;top:0;z-index:2}
+.kopf{display:flex;gap:14px;align-items:center;padding-top:20px;padding-bottom:14px;border-bottom:3px double var(--akte);flex-wrap:wrap}
+.siegel{width:52px;height:52px;border:2px solid var(--akte);border-radius:50%;display:grid;place-items:center;color:var(--akte);font:700 20px Georgia,serif}
+.marke{margin:0;font:700 24px Georgia,serif}.unter{margin:0;font-size:13px;color:#59636b}
+nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+a{color:var(--akte)}
+h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:30px;margin-top:34px}h2{margin-top:44px;font-size:22px}
+.wartenummer{display:inline-block;background:var(--tinte);color:#fff;padding:8px 14px;font-family:ui-monospace,monospace;font-size:14px}
+.klein{font-size:13px;color:#59636b}
+article{display:grid;grid-template-columns:62px 1fr 150px;gap:12px;align-items:center;background:var(--blatt);border:1px solid var(--linie);padding:14px;margin-bottom:8px}
+article h3{margin:0;font-size:16px}article p{margin:4px 0 0;font-size:14px}
+.nr{font:13px ui-monospace,monospace;color:#59636b}
+.stempel{justify-self:center;text-align:center;color:var(--stempel);border:2px solid var(--stempel);padding:3px 8px;transform:rotate(-5deg);font-size:11px;font-weight:700;text-transform:uppercase}
+form{background:var(--blatt);border:1px solid var(--linie);padding:18px;display:grid;gap:6px}
+select,textarea,button{font:inherit;padding:8px;border:1px solid var(--linie)}
+button{background:var(--akte);color:#fff;border:0;cursor:pointer;margin-top:8px;justify-self:start;padding:10px 18px}
+:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}
+#antwort{border:2px dashed var(--stempel);padding:14px}
+dt{font-weight:700;margin-top:12px}dd{margin:0}
+footer{margin-top:48px;padding-top:14px;padding-bottom:30px;border-top:1px solid var(--linie);font-size:13px}
+@media(max-width:600px){article{grid-template-columns:1fr}.stempel{justify-self:start}nav{margin-left:0;width:100%}}
+.marke a{color:inherit;text-decoration:none}
