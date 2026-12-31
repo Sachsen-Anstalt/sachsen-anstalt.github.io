@@ -136,13 +136,123 @@ $("bl").addEventListener("change",e=>{
   </section>
 </main>
 
+<section class="share-kit">
+  <style>
+    .share-kit{max-width:960px;margin:3rem auto;padding:0 1rem;text-align:center}
+    .share-kit h2{margin:0 0 .4rem;font-size:1.8rem}
+    .share-kit p{margin:0 0 1.5rem;font-size:1rem;opacity:.8}
+    .share-kit .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .share-kit figure{margin:0}
+    .share-kit img{display:block;width:100%;height:auto;border-radius:12px}
+    .share-kit figcaption{margin-top:.5rem}
+  </style>
+
+  <h2>Aktiviere Dein Umfeld</h2>
+  <p>Teile die Bilder mit deinen Freunden - Rette Sachsen-Anhalt</p>
+
+  <div class="grid">
+    <figure>
+      <img src="/img/eule-gesetze-gelten.png" width="768" height="768" loading="lazy"
+           alt="Eule mit Gesetzbuch: Gesetze gelten. Für alle! Link: is.gd/stop_siegmund">
+      <figcaption><a href="img/eule-gesetze-gelten.png" download>Bild speichern</a></figcaption>
+    </figure>
+    <figure>
+      <img src="/img/igel-dein-brief.png" width="768" height="768" loading="lazy"
+           alt="Igel mit Brief: Dein Brief zählt! Link: is.gd/stop_siegmund">
+      <figcaption><a href="img/igel-dein-brief.png" download>Bild speichern</a></figcaption>
+    </figure>
+    <figure>
+      <img src="/img/hasen-weitersagen.png" width="768" height="768" loading="lazy"
+           alt="Zwei Hasen mit Megafon: Sag's weiter! Link: is.gd/stop_siegmund">
+      <figcaption><a href="img/hasen-weitersagen.png" download>Bild speichern</a></figcaption>
+    </figure>
+  </div>
+<style>
+  .share-kit .share{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.5rem}
+  .share-kit .share a,.share-kit .share button,.share-kit figcaption button{
+    border:0;border-radius:999px;padding:.6rem 1.1rem;font:inherit;font-weight:600;
+    color:#fff;background:#3b2f4a;text-decoration:none;cursor:pointer}
+  .share-kit .share .tg{background:#1d77a8}
+  .share-kit .share .sg{background:#2c5ce0}
+  .share-kit .share .fb{background:#1464d2}
+  .share-kit .share .x{background:#000}
+  .share-kit .share .wa{background:#117a43}
+  .share-kit figcaption button{margin-left:.6rem;padding:.35rem .8rem}
+</style>
+
+<div class="share">
+  <button type="button" data-share="general">Teilen …</button>
+  <a class="tg" target="_blank" rel="noopener noreferrer"
+     href="https://t.me/share/url?url=https%3A%2F%2Fis.gd%2Fstop_siegmund&text=Rette%20Sachsen-Anhalt!%20Aktiviere%20Dein%20Umfeld.">Telegram</a>
+  <button type="button" class="sg" data-share="signal">Signal</button>
+  <a class="fb" target="_blank" rel="noopener noreferrer"
+     href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsachsen-anstalt.github.io%2Fjetzt-handeln%2F">Facebook</a>
+  <a class="x" target="_blank" rel="noopener noreferrer"
+     href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fis.gd%2Fstop_siegmund&text=Rette%20Sachsen-Anhalt!%20Aktiviere%20Dein%20Umfeld.">X</a>
+  <a class="wa" target="_blank" rel="noopener noreferrer"
+     href="https://wa.me/?text=Rette%20Sachsen-Anhalt!%20Aktiviere%20Dein%20Umfeld.%20https%3A%2F%2Fis.gd%2Fstop_siegmund">WhatsApp</a>
+</div>
+<p class="share-status" role="status"></p>
+
+<script>
+(() => {
+  const root = document.querySelector('.share-kit');
+  const status = root.querySelector('.share-status');
+  const data = {
+    title: 'Aktiviere Dein Umfeld',
+    text: 'Rette Sachsen-Anhalt! Aktiviere Dein Umfeld.',
+    url: 'https://is.gd/stop_siegmund'
+  };
+
+  async function copy(hint) {
+    try {
+      await navigator.clipboard.writeText(data.text + ' ' + data.url);
+      status.textContent = hint;
+    } catch {
+      status.textContent = 'Bitte kopiere den Link: ' + data.url;
+    }
+  }
+
+  async function share(payload, hint) {
+    if (!navigator.share) return copy(hint);
+    try { await navigator.share(payload); }
+    catch (e) { if (e.name !== 'AbortError') copy(hint); }
+  }
+
+  root.querySelector('[data-share="general"]').onclick =
+    () => share(data, 'Text und Link kopiert.');
+  root.querySelector('[data-share="signal"]').onclick =
+    () => share(data, 'Kopiert. Öffne Signal und füge den Text ein.');
+
+  // "Bild teilen" nur dort, wo der Browser Dateien teilen kann
+  root.querySelectorAll('figure').forEach(async fig => {
+    try {
+      const src = fig.querySelector('img').getAttribute('src');
+      const res = await fetch(src);
+      if (!res.ok) return;
+      const file = new File([await res.blob()], src.split('/').pop(), {type: 'image/png'});
+      if (!navigator.canShare || !navigator.canShare({files: [file]})) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Bild teilen';
+      btn.onclick = () => share(
+        {files: [file], text: data.text + ' ' + data.url},
+        'Text und Link kopiert. Bitte speichere das Bild separat.');
+      fig.querySelector('figcaption').append(btn);
+    } catch {}
+  });
+})();
+</script>
+</section>
+
+<div id="JFWebsiteWidget-01a2c6c27f08700087c65b572f0f4170e588"></div>
+<script src="https://www.jotform.com/website-widgets/embed/01a2c6c27f08700087c65b572f0f4170e588" defer></script>
+<center><div align=center><p>Roh-Klick-Zahl: </p><img src='https://www.counter12.com/img-aaw0dzazW1w0y7xW-14.gif' border='0' alt='not loaded'><br></div></center>
+<script src="{{ "js/main.js" | relURL }}"></script>
 <footer class="wrap">
   <p><b>Impressum</b> · Verantwortlich: {{ site.Params.verantwortlich }}</p>
   <p>Projekt ohne Verbindung zu Land, Landtag, Regierung oder Parteien. Keine Cookies, kein Tracking.</p>
 </footer>
-<div id="JFWebsiteWidget-01a2c6c27f08700087c65b572f0f4170e588"></div>
-<script src="https://www.jotform.com/website-widgets/embed/01a2c6c27f08700087c65b572f0f4170e588" defer></script>
-<div align=center><p>Roh-Klick-Zahl: </p><img src='https://www.counter12.com/img-aaw0dzazW1w0y7xW-14.gif' border='0' alt='web counter free'><br></div>
-<script src="{{ "js/main.js" | relURL }}"></script>
+
 </body>
 </html>
